@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "./legacy-design.css";
+
+/* Next.js-specific additions; the original portfolio design remains the source of truth. */
+.portrait-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 280px;
+  border-radius: 14px;
+  color: white;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  background:
+    radial-gradient(circle at 25% 20%, rgb(143 162 245 / 0.85), transparent 36%),
+    linear-gradient(140deg, var(--indigo), var(--cobalt) 58%, var(--royal));
+}
+
+.video-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 24px;
+  border-radius: 14px;
+  color: white;
+  text-align: center;
+  background: linear-gradient(135deg, var(--navy), var(--indigo));
+}
+
+.video-placeholder svg {
+  width: 42px;
+  height: 42px;
+  opacity: 0.9;
+}
+
+.video-placeholder p {
+  color: rgb(255 255 255 / 0.82);
+  font-size: 0.95rem;
+}
+
+#home .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: transparent;
+}
+
+#home .hero-actions a + a {
+  border-color: var(--glass-line);
+  background: rgb(255 255 255 / 0.76);
+  color: var(--cobalt);
+}
+
+#home .hero-actions a + a:hover {
+  background: white;
+  color: var(--navy);
+}
+
+@media (max-width: 600px) {
+  .portrait-placeholder { min-height: 220px; }
+  .contact-card { padding: 28px 18px; }
+  #home .hero-actions { align-items: flex-start; }
+}
