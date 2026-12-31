@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import ShapeWaves from "@/components/ui/shape-waves";
 import FlipCard from "@/components/ui/flip-card";
 import { VideoIntro } from "@/components/ui/video-intro";
+import { WorkShowcase } from "@/components/work-showcase";
 import Image from "next/image";
 
 export default function HomePage() {
@@ -205,109 +206,44 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="work">
-          <h2>Selected Work</h2>
-          <p>Here are several enterprise, institutional, and web applications I have designed, built, or maintained.</p>
+        <section id="work" className="work">
+          <div className="work__inner">
+            <div className="work__head">
+              <div className="work__heading">
+                <p className="work__eyebrow">
+                  <span className="work__eyebrow-dot" aria-hidden="true" />
+                  03 — Selected Work
+                </p>
+                <h2 className="work__title">
+                  Selected <span>Work</span>
+                </h2>
+              </div>
+              <p className="work__lead">
+                Here are several enterprise, institutional, and web applications
+                I have designed, built, or maintained.
+              </p>
+            </div>
 
-          <article>
-            <a href="https://www.gucecotedivoire.ci/" target="_blank" rel="noopener noreferrer"><h3>GUCE CI Institutional Website (gucecotedivoire.ci)</h3></a>
-            <p><time dateTime="2025-11">November 2025</time> — Institutional Web Redesign</p>
-            <p>Redesigned the GUCE CI institutional website on WordPress with a modern frontend, and extended it with a custom plugin that publishes the platform&apos;s operational statistics.</p>
-            <details>
-              <summary>Technical highlights</summary>
-              <ul>
-                <li>Modern, WordPress-based website architecture</li>
-                <li><strong>guce-stat</strong>, a custom WordPress plugin added in <time dateTime="2026-06">June 2026</time></li>
-                <li>Plugin fetches and displays FDI, RFCV, CAA, and ACV statistics on the site</li>
-              </ul>
-            </details>
-          </article>
+            <WorkShowcase />
 
-          <article>
-            <a href="https://pwic.gouv.ci/" target="_blank" rel="noopener noreferrer"><h3>Côte d’Ivoire Trade Information Portal – PWIC</h3></a>
-            <p><time dateTime="2025-11">November 2025</time> — Government Portal Redesign</p>
-            <p>Redesigned and deployed Côte d’Ivoire&apos;s trade information portal on WordPress, giving the public website a modern interface.</p>
-            <details>
-              <summary>Technical highlights</summary>
-              <ul>
-                <li>Website built and deployed on WordPress</li>
-                <li>Modern redesign of the public-facing interface</li>
-                <li>Integrated SEO sitemaps and analytics tracking</li>
-              </ul>
-            </details>
-          </article>
-
-          <article>
-            <a href="https://accountrequest.guce.gouv.ci/accountRequest/" target="_blank" rel="noopener noreferrer"><h3>AccountRequest Onboarding Platform</h3></a>
-            <p><time dateTime="2026">2026</time> — Enterprise Full-Stack Application</p>
-            <p>Built an account onboarding workflow platform for internal teams at GUCE CI, connecting a Grails service layer to a modern web interface.</p>
-            <details>
-              <summary>Technical highlights</summary>
-              <ul>
-                <li>Grails backend service using Oracle Database and PostgreSQL</li>
-                <li>React and Vite frontend interface</li>
-                <li>Public UUID tokens and custom URL mappings for cleaner endpoints</li>
-              </ul>
-            </details>
-          </article>
-
-          <article>
-            <a href="https://cetram-afrique.com/" target="_blank" rel="noopener noreferrer"><h3>CETRAM Afrique (cetram-afrique.com)</h3></a>
-            <p>Developer &amp; Administrator — Think Tank Website</p>
-            <p>Designed and built the website of CETRAM Afrique, a pan-African think tank providing expertise, strategic consulting, and innovation in transport, logistics, and mobility.</p>
-            <details>
-              <summary>Technical highlights</summary>
-              <ul>
-                <li>Frontend built with React, Vite (pnpm), Tailwind CSS, and Framer Motion</li>
-                <li>Website development and deployment</li>
-                <li>Ongoing administration, updates, and technical maintenance</li>
-              </ul>
-            </details>
-          </article>
-
-          <article>
-            <a href="https://oyidfoundation.org/" target="_blank" rel="noopener noreferrer"><h3>Fondation OYID (oyidfoundation.org)</h3></a>
-            <p>Developer &amp; Administrator — NGO Website</p>
-            <p>Designed and built the website of Fondation OYID (ODOMIGA-YE INVEST DEVELOPMENT), an Ivorian non-governmental organization dedicated to inclusive finance and empowerment.</p>
-            <details>
-              <summary>Technical highlights</summary>
-              <ul>
-                <li>Frontend built with React, Vite (pnpm), Tailwind CSS, and Framer Motion</li>
-                <li>Website development and deployment</li>
-                <li>Ongoing administration, updates, and technical maintenance</li>
-              </ul>
-            </details>
-          </article>
-
-          <article>
-            <h3>gescom Microservices System</h3>
-            <p><time dateTime="2026">2026</time> — Multi-Module Architecture</p>
-            <p>Developed a modular commercial management system handling orders, payments, banking verification, and HTTP email notifications.</p>
-            <details>
-              <summary>Technical highlights</summary>
-              <ul>
-                <li>Backend services built with Spring Boot, Gradle, and MySQL</li>
-                <li>Frontend built with Next.js and React</li>
-              </ul>
-            </details>
-          </article>
-
-          <article>
-            <h3>Promotion Saint Daniel (psd) Web App (<a href="https://promotionsaintdaniel.netlify.app/" target="_blank" rel="noopener noreferrer">psd.app</a>)</h3>
-            <p><time dateTime="2026-10">October 2026</time> — Mobile-First Business Tool</p>
-            <p>Created and deployed a mobile-first generator for proforma invoices and delivery notes.</p>
-            <details>
-              <summary>Technical highlights</summary>
-              <ul>
-                <li>Built with React and deployed via GitHub and Netlify</li>
-              </ul>
-            </details>
-          </article>
-
-          <p>
-            Browse more projects and coursework repositories on{" "}
-            <a href="https://github.com/mbomapatjean-afk" target="_blank" rel="noopener noreferrer">GitHub (@mbomapatjean-afk)</a>.
-          </p>
+            <div className="work__footer">
+              <div>
+                <p className="work__footer-title">More projects on GitHub</p>
+                <p className="work__footer-copy">
+                  Browse more projects and coursework repositories on GitHub.
+                </p>
+              </div>
+              <a
+                className="work__footer-link"
+                href="https://github.com/mbomapatjean-afk"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @mbomapatjean-afk
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </section>
 
         <section id="resume">

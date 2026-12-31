@@ -228,72 +228,7 @@ figure img, video { display: block; width: 100%; height: auto; border-radius: 14
 figcaption { padding: 12px 6px 2px; font-size: .92rem; color: var(--text-soft); }
 video { aspect-ratio: 16 / 9; background: var(--navy); }
 
-/* ---------- 8. Projets ---------- */
-#work {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-#work > h2, #work > p { grid-column: 1 / -1; }
-#work > p { color: var(--text-soft); }
-#work > h2 + p { margin: -8px 0 16px; font-size: 1.125rem; }
-
-article {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 28px;
-  overflow: hidden;
-  transition: translate .5s var(--ease), border-color .4s, box-shadow .5s;
-}
-/* Nombre impair de projets : le dernier occupe toute la ligne */
-article:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
-/* Reflet qui traverse le verre au survol */
-article::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 38%, rgb(64 81 199 / .14) 50%, transparent 62%);
-  transform: translateX(-100%);
-}
-article:hover {
-  translate: 0 -6px;
-  border-color: rgb(56 71 188 / .5);
-  box-shadow: 0 26px 50px rgb(45 50 120 / .18), inset 0 1px 0 #fff;
-}
-article:hover::before { transform: translateX(100%); transition: transform .9s var(--ease); }
-
-article > a { color: var(--text); text-decoration-color: rgb(56 71 188 / .4); }
-article h3 { overflow-wrap: anywhere; }
-article p { color: var(--text-soft); }
-article h3 + p, article > a + p { font-size: .94rem; }
-time { font-weight: 500; }
-article time { color: var(--cobalt); }
-
-details { margin-top: auto; padding-top: 12px; border-top: 1px solid rgb(56 71 188 / .16); }
-summary { display: flex; align-items: center; justify-content: space-between; font-weight: 500; cursor: pointer; }
-summary::-webkit-details-marker { display: none; }
-summary::after {
-  content: "+";
-  font-size: 1.6rem;
-  font-weight: 300;
-  line-height: 1;
-  color: var(--cobalt);
-  transition: rotate .4s var(--ease);
-}
-details[open] summary::after { rotate: 45deg; }
-details ul { margin: 12px 0 0; padding-left: 20px; color: var(--text-soft); }
-details li::marker { color: var(--cobalt); }
-details::details-content {
-  height: 0;
-  overflow: clip;
-  transition: height .45s var(--ease), content-visibility .45s allow-discrete;
-}
-details[open]::details-content { height: auto; }
-
-/* ---------- 9. CV ---------- */
+/* ---------- 8. CV ---------- */
 #resume > h2 { margin-bottom: 32px; }
 #resume > h3 { margin: 32px 0 16px; }
 #resume > h2 + h3 { margin-top: 0; }
@@ -519,7 +454,6 @@ address a { margin-left: 16px; }
   nav a { display: block; padding: 12px; width: 100%; }
 
   html { scroll-padding-top: 100px; }
-  #work { grid-template-columns: minmax(0, 1fr); }
   #resume > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Trop étroit pour une seule ligne : le texte passe à la suite */
   body > footer { flex-wrap: wrap; justify-content: center; text-align: center; white-space: normal; }
