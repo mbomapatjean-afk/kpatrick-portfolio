@@ -222,42 +222,11 @@ button:hover {
 }
 button:active { transform: scale(.97); }
 
-/* ---------- 7. À propos ---------- */
-#about {
-  display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 22px 48px;
-  align-items: start;
-}
-#about > h2, #about > h3:last-of-type, #about > figure:last-of-type { grid-column: 1 / -1; }
-#about > p, #about > h3:first-of-type, #about > ul { grid-column: 2; }
-#about > figure:first-of-type { grid-area: 2 / 1 / span 3; }
-#about > p { font-size: 1.125rem; color: var(--text-soft); }
-#about > p strong { color: var(--text); }
-#about > h3:last-of-type { margin-top: 24px; }
-
+/* ---------- 7. Médias ---------- */
 figure { margin: 0; padding: 12px; }
 figure img, video { display: block; width: 100%; height: auto; border-radius: 14px; }
 figcaption { padding: 12px 6px 2px; font-size: .92rem; color: var(--text-soft); }
 video { aspect-ratio: 16 / 9; background: var(--navy); }
-#about > figure:last-of-type { width: min(860px, 100%); justify-self: center; }
-
-#about > ul { margin: 0; padding: 8px 24px; list-style: none; }
-#about > ul li { padding-block: 12px; }
-#about > ul li + li { border-top: 1px solid rgb(56 71 188 / .16); }
-
-#about > figure:first-of-type img {
-  transition: transform .5s var(--ease), box-shadow .5s var(--ease), filter .5s var(--ease);
-}
-#about > figure:first-of-type:hover img {
-  transform: scale(1.02) ;
-  box-shadow: 0 20px 40px rgb(45 50 120 / .3);
-  filter: brightness(1.1);
-}
-#about > figure:first-of-type:hover figcaption {
-  color: var(--cobalt);
-  transition: color .3s;
-}
 
 /* ---------- 8. Projets ---------- */
 #work {
@@ -551,8 +520,6 @@ address a { margin-left: 16px; }
 
   html { scroll-padding-top: 100px; }
   #work { grid-template-columns: minmax(0, 1fr); }
-  #about { display: flex; flex-direction: column; align-items: stretch; }
-  #about > figure:first-of-type { width: min(340px, 100%); }
   #resume > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Trop étroit pour une seule ligne : le texte passe à la suite */
   body > footer { flex-wrap: wrap; justify-content: center; text-align: center; white-space: normal; }

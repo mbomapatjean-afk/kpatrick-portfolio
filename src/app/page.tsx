@@ -2,6 +2,8 @@ import { SiteHeader } from "@/components/site-header";
 import { ContactLinks } from "@/components/contact-links";
 import { SiteFooter } from "@/components/site-footer";
 import ShapeWaves from "@/components/ui/shape-waves";
+import FlipCard from "@/components/ui/flip-card";
+import { VideoIntro } from "@/components/ui/video-intro";
 import Image from "next/image";
 
 export default function HomePage() {
@@ -84,69 +86,123 @@ export default function HomePage() {
           </p>
         </section>
 
-        <section id="about">
-          <h2>About Me</h2>
-          {/*<figure>*/}
-          {/*  <Image*/}
-          {/*    src="/images/patrick-konan.jpg"*/}
-          {/*    alt="Kouadio Patrick Konan"*/}
-          {/*    width={340}*/}
-          {/*    height={450}*/}
-          {/*    priority*/}
-          {/*  />*/}
-          <figure className="about-portrait">
-            <div className="about-portrait__media">
-              <Image
-                  src="/images/patrick-konan.jpg"
-                  alt="Portrait de Kouadio Patrick Konan"
-                  fill
-                  sizes="(max-width: 900px) 100vw, 340px"
-                  style={{
-                    objectFit: "cover",
-                    objectPosition: "center 30%",
-                  }}
+        <section id="about" className="about">
+          <div className="about__inner">
+            <figure className="about__media">
+              <FlipCard
+                className="about__flip"
+                width={360}
+                height={460}
+                radius={26}
+                background="#14173a"
+                color="#f5f7ff"
+                shadowColor="#2d3278"
+                shadowOpacity={0.32}
+                glareOpacity={0.18}
+                tiltMax={10}
+                hoverScale={1.02}
+                ariaLabel="Flip card to view a short profile of Kouadio Patrick Konan"
+                front={
+                  <div className="about-card-front">
+                    <Image
+                      src="/images/patrick-konan.jpg"
+                      alt="Portrait de Kouadio Patrick Konan"
+                      fill
+                      sizes="(max-width: 600px) 80vw, 360px"
+                      style={{
+                        objectFit: "cover",
+                        objectPosition: "center 30%",
+                      }}
+                    />
+                    <div className="about-card-front__shade" aria-hidden="true" />
+                    <span className="about-card-front__badge">Full-Stack Developer</span>
+                  </div>
+                }
+                back={
+                  <div className="about-card-back">
+                    <span className="about-card-back__eyebrow">Profile</span>
+                    <div className="about-card-back__identity">
+                      <span className="about-card-back__monogram">KP</span>
+                      <div>
+                        <h3>Kouadio Patrick Konan</h3>
+                        <p>Full-Stack Web &amp; Application Developer</p>
+                      </div>
+                    </div>
+                    <ul className="about-card-back__list">
+                      <li><span>Company</span><strong>GUCE CI</strong></li>
+                      <li><span>Education</span><strong>MSc Computer Science (in progress)</strong></li>
+                      <li><span>Certification</span><strong>Professional Scrum Master I</strong></li>
+                    </ul>
+                    <div className="about-card-back__footer">
+                      <span>Abidjan, Côte d&apos;Ivoire</span>
+                      <span className="about-card-back__pill">Click to flip back</span>
+                    </div>
+                  </div>
+                }
               />
+              <figcaption className="about__caption">
+                <span>Kouadio Patrick Konan — Abidjan, Côte d&apos;Ivoire</span>
+                <span className="about__flip-hint">Click or drag to flip</span>
+              </figcaption>
+            </figure>
+
+            <div className="about__main">
+              <p className="about__eyebrow">
+                <span className="about__eyebrow-dot" aria-hidden="true" />
+                01 — Profile
+              </p>
+              <h2 className="about__title">
+                About <span className="about__title-accent">Me</span>
+              </h2>
+              <p className="about__lead">
+                I work as a full-stack web and application developer at <strong>GUCE CI</strong>{" "}
+                (<em>Guichet Unique du Commerce Extérieur de Côte d&apos;Ivoire</em>), where I contribute to enterprise portals,
+                onboarding platforms, API integrations, and institutional website administration. Alongside my day-to-day engineering work,
+                I am currently enrolled in a Master of Science in Computer Science program with Woolf and GoMyCode Côte d&apos;Ivoire.
+              </p>
+
+              <div className="about__panel about__facts">
+                <h3 className="about__panel-title">Quick Facts</h3>
+                <ul className="about__facts-list">
+                  <li>
+                    <span className="about__fact-label">Location</span>
+                    <span className="about__fact-value">Abidjan, Côte d&apos;Ivoire</span>
+                  </li>
+                  <li>
+                    <span className="about__fact-label">Languages</span>
+                    <span className="about__fact-value">French (native), English (working proficiency)</span>
+                  </li>
+                  <li>
+                    <span className="about__fact-label">Focus</span>
+                    <span className="about__fact-value">Enterprise Java/Spring Boot &amp; Grails backends, React/Vite frontends, and relational databases</span>
+                  </li>
+                  <li className="about__fact--link">
+                    <span className="about__fact-label">GitHub</span>
+                    <a href="https://github.com/mbomapatjean-afk" target="_blank" rel="noopener noreferrer">@mbomapatjean-afk</a>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <figcaption>Kouadio Patrick Konan — Abidjan, Côte d&apos;Ivoire</figcaption>
-          </figure>
+          </div>
+        </section>
 
-          <p>
-            I work as a full-stack web and application developer at <strong>GUCE CI</strong>{" "}
-            (<em>Guichet Unique du Commerce Extérieur de Côte d&apos;Ivoire</em>), where I contribute to enterprise portals,
-            onboarding platforms, API integrations, and institutional website administration. Alongside my day-to-day engineering work,
-            I am currently enrolled in a Master of Science in Computer Science program with Woolf and GoMyCode Côte d&apos;Ivoire.
-          </p>
+        <section id="video-introduction" className="video-showcase">
+          <div className="video-showcase__inner">
+            <div className="video-showcase__head">
+              <p className="video-showcase__eyebrow">02 — Watch</p>
+              <h2 className="video-showcase__title">
+                Video <span>Introduction</span>
+              </h2>
+            </div>
 
-          <h3>Quick Facts</h3>
-          <ul>
-            <li><strong>Location:</strong> Abidjan, Côte d&apos;Ivoire</li>
-            <li><strong>Focus:</strong> Enterprise Java/Spring Boot &amp; Grails backends, React/Vite frontends, and relational databases</li>
-            <li><strong>Languages:</strong> French (native), English (working proficiency)</li>
-            <li><strong>GitHub:</strong> <a href="https://github.com/mbomapatjean-afk" target="_blank" rel="noopener noreferrer">@mbomapatjean-afk</a></li>
-          </ul>
-
-          <h3>Video Introduction</h3>
-          <figure>
-            {/*<video*/}
-            {/*  controls*/}
-            {/*  preload="metadata"*/}
-            {/*  poster="/images/patrick-konan.jpg"*/}
-            {/*  style={{ width: "100%", borderRadius: "14px", aspectRatio: "16/9", background: "var(--navy)" }}*/}
-            {/*>*/}
-            <video
-                controls
-                preload="metadata"
-                playsInline
-                width={1280}
-                height={720}
-                aria-label="Présentation vidéo de Kouadio Patrick Konan"
-                poster="images/patrick-konan.jpg"
-            >
-              <source src="/media/short_introduction.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-            <figcaption>A short introduction to my journey and engineering approach.</figcaption>
-          </figure>
+            <figure className="video-showcase__figure">
+              <VideoIntro />
+              <figcaption className="video-showcase__caption">
+                <span>A short introduction to my journey and engineering approach.</span>
+                <span className="video-showcase__meta">Kouadio Patrick Konan · Full-Stack Developer</span>
+              </figcaption>
+            </figure>
+          </div>
         </section>
 
         <section id="work">
