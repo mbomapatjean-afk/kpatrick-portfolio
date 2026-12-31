@@ -311,7 +311,7 @@ export const NavbarButton = ({
   | React.ComponentPropsWithoutRef<"button">
 )) => {
   const baseStyles =
-    "relative inline-block cursor-pointer whitespace-nowrap rounded-[12px] border px-4 py-2.5 text-center text-sm font-bold no-underline transition duration-300 hover:-translate-y-0.5 active:scale-[0.97]";
+    "relative inline-block cursor-pointer whitespace-nowrap rounded-full border px-4 py-2.5 text-center text-sm font-bold no-underline transition duration-300 hover:-translate-y-0.5 active:scale-[0.97]";
 
   const variantStyles = {
     primary:

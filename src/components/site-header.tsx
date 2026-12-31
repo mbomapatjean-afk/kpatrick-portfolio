@@ -98,7 +98,7 @@ export function SiteHeader() {
               onClick={closeMobileMenu}
               aria-current={activeLink === item.link ? "location" : undefined}
               className={cn(
-                "block w-full rounded-[12px] px-4 py-3 text-left text-[0.98rem] font-medium text-[color:var(--text)] no-underline transition-colors duration-300 hover:bg-[rgb(56_71_188/0.1)] hover:text-[color:var(--cobalt)]",
+                "block w-full rounded-full px-4 py-3 text-left text-[0.98rem] font-medium text-[color:var(--text)] no-underline transition-colors duration-300 hover:bg-[rgb(56_71_188/0.1)] hover:text-[color:var(--cobalt)]",
                 activeLink === item.link &&
                   "bg-[rgb(56_71_188/0.1)] text-[color:var(--cobalt)]",
               )}

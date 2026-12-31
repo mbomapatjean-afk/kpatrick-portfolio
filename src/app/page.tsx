@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header";
 import { ContactLinks } from "@/components/contact-links";
 import { SiteFooter } from "@/components/site-footer";
+import ShapeWaves from "@/components/ui/shape-waves";
 import Image from "next/image";
 
 export default function HomePage() {
@@ -9,15 +10,77 @@ export default function HomePage() {
       <SiteHeader />
 
       <main>
-        <section id="home">
-          <h1>Building Reliable Enterprise &amp; Web Applications</h1>
-          <p>
-            Hi, I&apos;m <strong>Kouadio Patrick Konan</strong>, a full-stack web and application developer based in Abidjan, Côte d&apos;Ivoire.
-            I design and build robust backends, responsive web interfaces, and tailored digital tools.
-          </p>
-          <p className="hero-actions">
-            <a href="#work">Explore my projects</a>
-            <a href="#contact">Get in touch</a>
+        <section id="home" className="hero">
+          <div className="hero__field" aria-hidden="true">
+            <ShapeWaves
+              text="</>"
+              fontFamily='"Roboto", Arial, sans-serif'
+              fontWeight={800}
+              textSize={0.36}
+              shapes="mixed"
+              cellSize={12}
+              dotSize={0.74}
+              color="#4051c7"
+              hoverColor="#fdcd5f"
+              backgroundColor="#14173a"
+              speed={0.85}
+              scale={1.15}
+              contrast={1.05}
+              brightness={0.42}
+              flow={0.45}
+              direction={22}
+              fade={0.32}
+              interactive
+              splashRadius={55}
+              splashStrength={0.5}
+              glow={0.5}
+              intro
+              introDuration={1.5}
+            />
+          </div>
+          <div className="hero__scrim" aria-hidden="true" />
+
+          <div className="hero__content">
+            <p className="hero__eyebrow">
+              <span className="hero__eyebrow-dot" aria-hidden="true" />
+              Full-Stack Web &amp; Application Developer
+            </p>
+            <h1 className="hero__title">
+              Building Reliable <span className="hero__title-accent">Enterprise &amp; Web Applications</span>
+            </h1>
+            <p className="hero__lead">
+              Hi, I&apos;m <strong>Kouadio Patrick Konan</strong>, a full-stack web and application developer based in Abidjan, Côte d&apos;Ivoire.
+              I design and build robust backends, responsive web interfaces, and tailored digital tools.
+            </p>
+            <div className="hero__actions">
+              <a className="hero__cta hero__cta--primary" href="#work">
+                Explore my projects
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </a>
+              <a className="hero__cta hero__cta--secondary" href="#contact">Get in touch</a>
+            </div>
+            <ul className="hero__meta">
+              <li>
+                <span className="hero__meta-label">Currently</span>
+                <strong>Full-Stack Developer at GUCE CI</strong>
+              </li>
+              <li>
+                <span className="hero__meta-label">Based in</span>
+                <strong>Abidjan, Côte d&apos;Ivoire</strong>
+              </li>
+              <li>
+                <span className="hero__meta-label">Certified</span>
+                <strong>Professional Scrum Master I</strong>
+              </li>
+            </ul>
+          </div>
+
+          <p className="hero__hint" aria-hidden="true">
+            <span className="hero__hint-dot" />
+            Move your cursor to ripple
           </p>
         </section>
 

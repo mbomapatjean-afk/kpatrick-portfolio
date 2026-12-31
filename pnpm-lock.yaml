@@ -233,6 +233,9 @@ importers:
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
+      vgpu:
+        specifier: 0.2.0
+        version: 0.2.0
     devDependencies:
       '@tailwindcss/postcss':
         specifier: ^4.1.18
@@ -246,6 +249,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.2.3
         version: 19.3.0(@types/react@19.3.4)
+      '@webgpu/types':
+        specifier: ^0.1.74
+        version: 0.1.74
       eslint:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)
@@ -1041,6 +1047,24 @@ packages:
     resolution: {integrity: sha512-DpLMlAqlrk4zBVK3DiDjwKD0oq7pZNy+8BiIBRuByqb6dm5jsdoLMhIiyh/xR7+WejaW/1Ui+XgbgMNa4+zWJg==}
     cpu: [x64]
     os: [win32]
+
+  '@vgpu/adapter-mock@0.2.0':
+    resolution: {integrity: sha512-sTkI2Hf+dgQy7lG2D+KMVYraSaq2xcNA337yfKQW+yoO1ubr//touDjVNXRhp4uhv2Uq18DvGmMGAtK4Y05y7g==}
+
+  '@vgpu/adapter-node@0.1.7':
+    resolution: {integrity: sha512-sYdoKSMnGJX6W7CvK389asH6PgPD9+zFjfnWVm6h0RGtuNJcZjqjmU0vSUpAuku5wD9LEuIbB4aaqSLLDfzriQ==}
+
+  '@vgpu/core@0.2.0':
+    resolution: {integrity: sha512-10tu+Xm3d6CMJl0N1wO/pk4RUS/3+sBjQonKfjnRVSPJ6RbqRb7tHjDcYTwnCl4y8IdZAJohMPTY2PCqsfkDpw==}
+
+  '@vgpu/wgsl-std@0.2.0':
+    resolution: {integrity: sha512-4zrVgydKqkHJzf5NVa/RsY+mRCMtnaqBwHVCSJelbFq7rjrQMddbm/LaZ7vEb8CG60zEX91JGoDjrDvjvcXIoA==}
+
+  '@vgpu/wgsl@0.2.0':
+    resolution: {integrity: sha512-RNarOtVwYi0QUFqmB+M7q9C8SjU4KLiJJtxBdEUnEdOiv5CdHupPPy0zXclrGE5hLk7bSQYs6NzPP97fnfgSYw==}
+
+  '@webgpu/types@0.1.74':
+    resolution: {integrity: sha512-lgiI4hbuLcI9unnm2cL/tvCaQU45dp0xcLWJh5uB/9MBGvIA4F8XIk7nSiBeg+K4xWGYwgZKn80LmERI5CxoTA==}
 
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -1984,6 +2008,14 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
+  pixelmatch@7.2.0:
+    resolution: {integrity: sha512-xhcb4yHu9sM/G7foGzoLtXYcC0zHEaOXXjRKhGup0fw78Nf2Tkiapv4EQyMzrbcmQPsllAI7DbFY2UT7PlI9Pg==}
+    hasBin: true
+
+  pngjs@7.0.0:
+    resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
+    engines: {node: '>=14.19.0'}
+
   possible-typed-array-names@1.1.0:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
     engines: {node: '>= 0.4'}
@@ -2253,6 +2285,16 @@ packages:
 
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
+
+  vgpu@0.2.0:
+    resolution: {integrity: sha512-fEwWgLzPnHnZlZX5YGzaU9uSKN5aLTlu4+690Gynox042DgxnlVAHfMHgwB7d13Ii/zJsapp47q2CXCe9b0vtw==}
+    hasBin: true
+
+  webgpu@0.4.0:
+    resolution: {integrity: sha512-F5pimn3Aoi0zWjuRdiVs5TnrUwSzD2lESBohsIUsqyitWkGRQlXU2fhV6ycXlQTa1bvAf3sjqiUpBEpmSQ5ptA==}
+
+  wgpu-matrix@3.4.3:
+    resolution: {integrity: sha512-h45OtvMV/vE7FpOP/CixGmQewstuhS+DIdOswVUaal7wHHF3jUQ+vh6x+owSkSW14RLpKbwJh52gcMSEY7AYUQ==}
 
   which-boxed-primitive@1.1.1:
     resolution: {integrity: sha512-TbX3mj8n0odCBFVlY8AxkqcHASw3L60jIuF8jFP78az3C2YhmGvqbHBpAjTRH2/xqYunrJ9g1jSyjCjpoWzIAA==}
@@ -2954,6 +2996,29 @@ snapshots:
 
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
+
+  '@vgpu/adapter-mock@0.2.0':
+    dependencies:
+      '@vgpu/core': 0.2.0
+
+  '@vgpu/adapter-node@0.1.7':
+    dependencies:
+      '@vgpu/core': 0.2.0
+      webgpu: 0.4.0
+    transitivePeerDependencies:
+      - supports-color
+
+  '@vgpu/core@0.2.0':
+    dependencies:
+      '@vgpu/wgsl': 0.2.0
+
+  '@vgpu/wgsl-std@0.2.0': {}
+
+  '@vgpu/wgsl@0.2.0':
+    dependencies:
+      '@vgpu/wgsl-std': 0.2.0
+
+  '@webgpu/types@0.1.74': {}
 
   acorn-jsx@5.3.2(acorn@8.19.2):
     dependencies:
@@ -4060,6 +4125,12 @@ snapshots:
 
   picomatch@4.0.7: {}
 
+  pixelmatch@7.2.0:
+    dependencies:
+      pngjs: 7.0.0
+
+  pngjs@7.0.0: {}
+
   possible-typed-array-names@1.1.0: {}
 
   postcss@8.5.23:
@@ -4445,6 +4516,29 @@ snapshots:
   uri-js@4.4.1:
     dependencies:
       punycode: 2.3.1
+
+  vgpu@0.2.0:
+    dependencies:
+      '@vgpu/adapter-mock': 0.2.0
+      '@vgpu/adapter-node': 0.1.7
+      '@vgpu/core': 0.2.0
+      '@vgpu/wgsl': 0.2.0
+      '@vgpu/wgsl-std': 0.2.0
+      '@webgpu/types': 0.1.74
+      pixelmatch: 7.2.0
+      pngjs: 7.0.0
+      wgpu-matrix: 3.4.3
+    transitivePeerDependencies:
+      - supports-color
+
+  webgpu@0.4.0:
+    dependencies:
+      '@webgpu/types': 0.1.74
+      debug: 4.4.3
+    transitivePeerDependencies:
+      - supports-color
+
+  wgpu-matrix@3.4.3: {}
 
   which-boxed-primitive@1.1.1:
     dependencies:
