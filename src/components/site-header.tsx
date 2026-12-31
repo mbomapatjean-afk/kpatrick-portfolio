@@ -1,77 +1,134 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion } from "motion/react";
+import { useCallback, useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
+import {
+  Navbar,
+  NavBody,
+  NavItems,
+  MobileNav,
+  NavbarLogo,
+  NavbarButton,
+  MobileNavHeader,
+  MobileNavToggle,
+  MobileNavMenu,
+} from "@/components/ui/resizable-navbar";
 
 const links = [
-  ["Home", "#home"],
-  ["About", "#about"],
-  ["Work", "#work"],
-  ["Resume", "#resume"],
-  ["Contact", "#contact"],
-] as const;
+  { name: "Home", link: "#home" },
+  { name: "About", link: "#about" },
+  { name: "Work", link: "#work" },
+  { name: "Resume", link: "#resume" },
+  { name: "Contact", link: "#contact" },
+];
 
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState("#home");
 
-  function closeMenu() {
-    setMenuOpen(false);
-    document.body.classList.remove("no-scroll");
-  }
+  const closeMobileMenu = useCallback(() => {
+    setIsMobileMenuOpen(false);
+  }, []);
 
-  function toggleMenu() {
-    setMenuOpen((current) => {
-      const next = !current;
-      document.body.classList.toggle("no-scroll", next);
-      return next;
-    });
-  }
+  useEffect(() => {
+    const sections = links
+      .map((item) => document.querySelector<HTMLElement>(item.link))
+      .filter((section): section is HTMLElement => section !== null);
+
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible?.target.id) {
+          setActiveLink(`#${visible.target.id}`);
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: [0, 0.25, 0.5, 1] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("no-scroll", isMobileMenuOpen);
+    return () => document.body.classList.remove("no-scroll");
+  }, [isMobileMenuOpen]);
 
   return (
-    <header>
-      <p>
-        <strong>K. Patrick Konan</strong> — Full-Stack Web &amp; Application Developer
-      </p>
+    <Navbar>
+      {/* Desktop Navigation */}
+      <NavBody>
+        <NavbarLogo />
+        <NavItems items={links} activeLink={activeLink} />
+        <div className="relative z-20 flex items-center gap-2.5">
+          <NavbarButton
+            href="https://github.com/mbomapatjean-afk"
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="secondary"
+          >
+            GitHub
+          </NavbarButton>
+          <NavbarButton href="#contact" variant="primary">
+            Let&apos;s talk
+          </NavbarButton>
+        </div>
+      </NavBody>
 
-      <motion.button
-        ref={toggleRef}
-        className="menu-toggle"
-        type="button"
-        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-        aria-expanded={menuOpen}
-        aria-controls="primary-navigation"
-        onClick={toggleMenu}
-        whileTap={{ scale: 0.94 }}
-      >
-        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true">
-          <line x1="3" y1="12" x2="21" y2="12" className="line-middle" />
-          <line x1="3" y1="6" x2="21" y2="6" className="line-top" />
-          <line x1="3" y1="18" x2="21" y2="18" className="line-bottom" />
-        </svg>
-      </motion.button>
+      {/* Mobile Navigation */}
+      <MobileNav>
+        <MobileNavHeader>
+          <NavbarLogo />
+          <MobileNavToggle
+            isOpen={isMobileMenuOpen}
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+          />
+        </MobileNavHeader>
 
-      <nav
-        id="primary-navigation"
-        className={menuOpen ? "active" : ""}
-        aria-label="Main navigation"
-        onKeyDown={(event) => {
-          if (event.key === "Escape" && menuOpen) {
-            closeMenu();
-            toggleRef.current?.focus();
-          }
-        }}
-      >
-        <ul>
-          {links.map(([label, href]) => (
-            <li key={href}>
-              <a href={href} onClick={closeMenu}>
-                {label}
-              </a>
-            </li>
+        <MobileNavMenu isOpen={isMobileMenuOpen} onClose={closeMobileMenu}>
+          {links.map((item) => (
+            <a
+              key={item.link}
+              href={item.link}
+              onClick={closeMobileMenu}
+              aria-current={activeLink === item.link ? "location" : undefined}
+              className={cn(
+                "block w-full rounded-full px-4 py-3 text-left text-[0.98rem] font-medium text-[color:var(--text)] no-underline transition-colors duration-300 hover:bg-[rgb(56_71_188/0.1)] hover:text-[color:var(--cobalt)]",
+                activeLink === item.link &&
+                  "bg-[rgb(56_71_188/0.1)] text-[color:var(--cobalt)]",
+              )}
+            >
+              {item.name}
+            </a>
           ))}
-        </ul>
-      </nav>
-    </header>
+
+          <div className="mt-3 flex w-full flex-col gap-3">
+            <NavbarButton
+              href="https://github.com/mbomapatjean-afk"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMobileMenu}
+              variant="secondary"
+              className="w-full"
+            >
+              GitHub
+            </NavbarButton>
+            <NavbarButton
+              href="#contact"
+              onClick={closeMobileMenu}
+              variant="primary"
+              className="w-full"
+            >
+              Let&apos;s talk
+            </NavbarButton>
+          </div>
+        </MobileNavMenu>
+      </MobileNav>
+    </Navbar>
   );
 }
