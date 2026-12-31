@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/site-header";
-import { ContactLinks } from "@/components/contact-links";
+import { ResumeSection } from "@/components/resume-section";
+import { ContactSection } from "@/components/contact-section";
 import { SiteFooter } from "@/components/site-footer";
 import ShapeWaves from "@/components/ui/shape-waves";
 import FlipCard from "@/components/ui/flip-card";
@@ -246,68 +247,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="resume">
-          <h2>Resume</h2>
-          <h3>Technical Skills</h3>
-          <ul>
-            <li><strong>Backend:</strong> Java (8, 17, 21), Spring Boot 3.x, Groovy, Grails, PHP, C# / .NET Core</li>
-            <li><strong>Frontend:</strong> HTML5, React (including React 19), Vite, Next.js, Tailwind CSS, Bootstrap, jQuery</li>
-            <li><strong>Databases:</strong> PostgreSQL, Oracle Database (PL/SQL), MySQL, Microsoft SQL Server</li>
-            <li><strong>Tools &amp; CMS:</strong> IntelliJ IDEA, VS Code, Git, Docker, Postman, WordPress (Elementor, Contact Form 7)</li>
-          </ul>
+        <ResumeSection />
 
-          <h3>Experience, Education &amp; Certification</h3>
-          <table>
-            <caption>Summary of Experience, Education, and Credentials</caption>
-            <thead>
-              <tr>
-                <th scope="col">Period</th>
-                <th scope="col">Role / Credential</th>
-                <th scope="col">Organization</th>
-                <th scope="col">Key Focus</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Present</td>
-                <td>Full-Stack Web &amp; Application Developer</td>
-                <td>GUCE CI (Abidjan)</td>
-                <td>Enterprise platforms, REST APIs, institutional portals, Oracle &amp; PostgreSQL</td>
-              </tr>
-              <tr>
-                <td>2026 – Present</td>
-                <td>MSc in Computer Science (In Progress)</td>
-                <td>Woolf &amp; GoMyCode Côte d&apos;Ivoire</td>
-                <td>Software engineering fundamentals, Git workflows, web development</td>
-              </tr>
-              <tr>
-                <td>Certified</td>
-                <td>Professional Scrum Master I (PSM I)</td>
-                <td>Scrum.org</td>
-                <td>Agile delivery, iterative collaboration, and Scrum framework</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h3>How I Approach a Project</h3>
-          <ol>
-            <li>Clarify user requirements, edge cases, and business rules.</li>
-            <li>Design clean database schemas, API contracts, and URL structures.</li>
-            <li>Implement modular, readable backend and frontend code.</li>
-            <li>Test workflows, containerize with Docker when needed, and deploy reliably.</li>
-          </ol>
-
-          <p>Want a PDF version of my full CV? <a href="#contact">Get in touch</a>.</p>
-        </section>
-
-        <section id="contact">
-          <h2>Contact Me</h2>
-          <p>Have a project in mind or a technical question? The best way to reach me is directly on WhatsApp or send me mail.</p>
-          <div className="contact-card">
-            <p>I usually respond within a few hours.</p>
-            <ContactLinks />
-          </div>
-        </section>
+        <ContactSection />
       </main>
 
       <SiteFooter />
