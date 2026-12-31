@@ -1,5 +1,7 @@
+@layer theme, base, legacy, components, utilities;
 @import "tailwindcss";
-@import "./legacy-design.css";
+@import "./legacy-design.css" layer(legacy);
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Next.js-specific additions; the original portfolio design remains the source of truth. */
 .portrait-placeholder {
